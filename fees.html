@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض المصاريف - جامعة دمنهور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f9fafb;
+            --text: #111827;
+            --text-light: #6b7280;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .card-header {
+            background: white;
+            padding: 32px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .logo {
+            height: 70px;
+            margin-bottom: 16px;
+        }
+
+        .university-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .selected-college {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            background: #f3f4f6;
+            padding: 8px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .card-body {
+            padding: 32px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            text-align: right;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-print {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #059669;
+        }
+
+        #result {
+            margin-top: 28px;
+            padding: 24px;
+            background: #ecfdf5;
+            border: 2px solid #a7f3d0;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+            animation: pulse 0.6s ease;
+        }
+
+        #result.show {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .result-note {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                margin: 10px;
+            }
+            .card-header {
+                padding: 24px 16px;
+            }
+            .logo {
+                height: 60px;
+            }
+            .card-body {
+                padding: 24px 16px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            button {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <img src="logo.png" alt="شعار جامعة دمنهور" class="logo">
+        <div class="university-name">جامعة دمنهور</div>
+        <h2 class="page-title">عرض مصاريف الفرقة الدراسية</h2>
+        <div class="selected-college" id="collegeName">جارٍ التحميل...</div>
+    </div>
+    <div class="card-body">
+        <div class="form-group">
+            <label for="level">اختر الفرقة الدراسية</label>
+            <select id="level" required>
+                <option value="" disabled selected>اختر الفرقة من القائمة</option>
+                <option value="1">الفرقة الأولى</option>
+                <option value="2">الفرقة الثانية</option>
+                <option value="3">الفرقة الثالثة</option>
+                <option value="4">الفرقة الرابعة</option>
+                <option value="5">الفرقة الخامسة</option>
+            </select>
+        </div>
+
+        <!-- قسم التجارة فقط -->
+        <div class="form-group" id="commerceSection" style="display: none;">
+            <label for="commerceType">اختر القسم</label>
+            <select id="commerceType">
+                <option value="" disabled selected>اختر القسم</option>
+                <option value="arabic">تجارة عربي</option>
+                <option value="english">تجارة إنجليزي</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-primary" onclick="showFees()">عرض المصاريف</button>
+            <button class="btn-secondary" onclick="goBack()">رجوع</button>
+        </div>
+
+        <div id="result">
+            <div class="result-title">المبلغ المستحق</div>
+            <div class="result-value" id="feeAmount">0 جنيه</div>
+            <div class="result-note">يرجى سداد المبلغ قبل بداية الفصل الدراسي</div>
+
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn-print" onclick="printReceipt()">🖨️ طباعة إيصال</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedCollege = "";
+    let selectedLevel = "";
+    let selectedCommerceType = null;
+    let calculatedFee = 0;
+
+    window.onload = function() {
+        selectedCollege = localStorage.getItem('selectedCollege');
+        if (!selectedCollege) {
+            alert('لم يتم اختيار كلية! سيتم إعادة التوجيه...');
+            window.location.href = 'colleges.html';
+            return;
+        }
+        document.getElementById('collegeName').innerText = "الكلية: " + selectedCollege;
+
+        if (selectedCollege === "تجارة") {
+            document.getElementById('commerceSection').style.display = 'block';
+        } else {
+            document.getElementById('commerceSection').style.display = 'none';
+        }
+    };
+
+    function calculateFee(college, level, commerceType = null) {
+        level = parseInt(level);
+
+        switch(college) {
+            case "تربية":
+                const t1 = [1860, 2300, 3105, 3640];
+                return t1[level - 1] || 0;
+
+            case "تربية طفولة مبكرة":
+                return Math.max(1200 - (level - 1) * 160, 0);
+
+            case "تجارة":
+                if (!commerceType) return 0;
+                if (commerceType === "arabic") {
+                    return 1460 + (level - 1) * 340;
+                } else if (commerceType === "english") {
+                    return 12850 + (level - 1) * 1760;
+                }
+                break;
+
+            case "هندسة":
+                return 4300 + (level - 1) * 580;
+
+            case "آداب":
+                return 1460 + (level - 1) * 660;
+
+            case "زراعة":
+                return 1470 + (level - 1) * 340;
+
+            default:
+                return 0;
+        }
+    }
+
+    function showFees() {
+        const level = document.getElementById('level').value;
+        if (!level) {
+            alert('⚠️ يرجى اختيار الفرقة أولاً');
+            return;
+        }
+
+        if (level == 5 && selectedCollege !== "هندسة") {
+            alert('⚠️ الفرقة الخامسة متاحة فقط لكلية الهندسة.');
+            return;
+        }
+
+        let commerceType = null;
+        if (selectedCollege === "تجارة") {
+            commerceType = document.getElementById('commerceType').value;
+            if (!commerceType) {
+                alert('⚠️ يرجى اختيار قسم التجارة (عربي/إنجليزي)');
+                return;
+            }
+        }
+
+        calculatedFee = calculateFee(selectedCollege, level, commerceType);
+        selectedLevel = level;
+        selectedCommerceType = commerceType;
+
+        document.getElementById('feeAmount').innerText = `${calculatedFee} جنيه مصري`;
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.classList.add('show');
+
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function goBack() {
+        window.history.back();
+    }
+
+    function getCollegeLogo(college) {
+        const logos = {
+            "تربية": "https://via.placeholder.com/150x80/4f46e5/ffffff?text=كلية+التربية",
+            "تربية طفولة مبكرة": "https://via.placeholder.com/150x80/10b981/ffffff?text=طفولة+مبكرة",
+            "تجارة": "https://via.placeholder.com/150x80/f59e0b/ffffff?text=كلية+التجارة",
+            "هندسة": "https://via.placeholder.com/150x80/ef4444/ffffff?text=كلية+الهندسة",
+            "آداب": "https://via.placeholder.com/150x80/8b5cf6/ffffff?text=كلية+الآداب",
+            "زراعة": "https://via.placeholder.com/150x80/22c55e/ffffff?text=كلية+الزراعة"
+        };
+        return logos[college] || "https://via.placeholder.com/150x80/6b7280/ffffff?text=شعار+الكلية";
+    }
+
+    function printReceipt() {
+        if (!calculatedFee) {
+            alert('⚠️ لم يتم حساب المصاريف بعد!');
+            return;
+        }
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('ar-EG', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        let collegeDisplay = selectedCollege;
+        if (selectedCollege === "تجارة" && selectedCommerceType) {
+            collegeDisplay += " - " + (selectedCommerceType === "arabic" ? "قسم عربي" : "قسم إنجليزي");
+        }
+
+        const levelNames = {
+            1: "الأولى",
+            2: "الثانية",
+            3: "الثالثة",
+            4: "الرابعة",
+            5: "الخامسة"
+        };
+
+        const receiptHtml = `
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إيصال مصاريف - جامعة دمنهور</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            color: #111;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        .university-logo {
+            height: 80px;
+            margin-bottom: 15px;
+        }
+        .receipt-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin: 15px 0;
+        }
+        .college-logo {
+            display: block;
+            margin: 20px auto;
+            height: 70px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .info-table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+        }
+        .info-table td {
+            padding: 12px 20px;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+        }
+        .label {
+            font-weight: 600;
+            color: #4b5563;
+            text-align: left;
+        }
+        .value {
+            font-weight: 700;
+            color: #111827;
+            text-align: right;
+        }
+        .amount-box {
+            text-align: center;
+            background: #f0fdf4;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #10b981;
+        }
+        .amount-title {
+            font-size: 20px;
+            color: #065f46;
+            margin-bottom: 10px;
+        }
+        .amount-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #10b981;
+        }
+        .print-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 14px 40px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6b7280;
+            font-size: 16px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .date {
+            font-weight: 600;
+            color: #4b5563;
+        }
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .amount-value { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.png" alt="شعار جامعة دمنهور" class="university-logo">
+        <div class="receipt-title">إيصال استعلام عن المصاريف الدراسية</div>
+        <div class="date">تاريخ الاستعلام: ${dateStr}</div>
+    </div>
+
+   <h3 style="text-align: center; color: #4f46e5; font-weight: 700; margin: 25px 0; font-size: 22px;">
+    كلية ${selectedCollege}
+</h3>
+
+    <table class="info-table">
+        <tr>
+            <td class="label">الكلية:</td>
+            <td class="value">${collegeDisplay}</td>
+        </tr>
+        <tr>
+            <td class="label">الفرقة الدراسية:</td>
+            <td class="value">الفرقة ${levelNames[selectedLevel]}</td>
+        </tr>
+        <tr>
+            <td class="label">العام الأكاديمي:</td>
+            <td class="value">2026/2025</td>
+        </tr>
+    </table>
+
+    <div class="amount-box">
+        <div class="amount-title">المبلغ المستحق</div>
+        <div class="amount-value">${calculatedFee} جنيه مصري</div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ اطبع هذا الإيصال</button>
+
+    <div class="footer">
+        ⓒ جامعة دمنهور - هذا الإيصال لأغراض الاستعلام فقط
+    </div>
+</body>
+</html>`;
+
+        // فتح النافذة
+        const printWindow = window.open('', '_blank', 'width=800,height=700,scrollbars=yes');
+        
+        // التحقق من منع النوافذ المنبثقة
+        if (!printWindow) {
+            alert('⚠️ يرجى السماح بفتح النوافذ المنبثقة لهذا الموقع من إعدادات المتصفح.');
+            return;
+        }
+
+        // كتابة المحتوى
+        printWindow.document.write(receiptHtml);
+        printWindow.document.close();
+
+        // التركيز على النافذة
+        printWindow.focus();
+    }
+</script>
+
+</body>
+</html>

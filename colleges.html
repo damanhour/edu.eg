@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار الكلية - جامعة دمنهور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f9fafb;
+            --text: #111827;
+            --text-light: #6b7280;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .card-header {
+            background: white;
+            padding: 32px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .logo {
+            height: 70px;
+            margin-bottom: 16px;
+        }
+
+        .university-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .card-body {
+            padding: 32px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            text-align: right;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                margin: 10px;
+            }
+            .card-header {
+                padding: 24px 16px;
+            }
+            .logo {
+                height: 60px;
+            }
+            .card-body {
+                padding: 24px 16px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            button {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <img src="logo.png" alt="شعار جامعة دمنهور" class="logo">
+        <div class="university-name">جامعة دمنهور</div>
+        <h2 class="page-title">اختر الكلية</h2>
+        <p class="card-subtitle">المجمع النظري</p>
+    </div>
+    <div class="card-body">
+        <div class="form-group">
+            <label for="college">اختر الكلية</label>
+            <select id="college" required>
+                <option value="" disabled selected>اختر الكلية من القائمة</option>
+                <option value="تربية">كلية التربية</option>
+                <option value="تربية طفولة مبكرة">كلية التربية للطفولة المبكرة</option>
+                <option value="زراعة">كلية الزراعة</option>
+                <option value="تجارة">كلية التجارة</option>
+                <option value="آداب">كلية الآداب</option>
+                <option value="هندسة">كلية الهندسة</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-primary" onclick="goToNextPage()">متابعة</button>
+            <button class="btn-secondary" onclick="goBack()">رجوع</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function goToNextPage() {
+        const college = document.getElementById('college').value;
+        if (!college) {
+            alert('⚠️ يرجى اختيار كلية أولاً');
+            return;
+        }
+
+        localStorage.setItem('selectedCollege', college);
+        window.location.href = 'fees.html';
+    }
+
+    function goBack() {
+        window.history.back();
+    }
+</script>
+
+</body>
+</html>

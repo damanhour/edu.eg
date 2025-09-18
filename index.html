@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استعلام المصاريف - جامعة دمنهور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f9fafb;
+            --text: #111827;
+            --text-light: #6b7280;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .card-header {
+            background: white;
+            padding: 32px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .logo {
+            height: 80px;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .card-body {
+            padding: 32px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            text-align: right;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .coming-soon {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-weight: 600;
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                margin: 10px;
+            }
+            .card-header {
+                padding: 24px 16px;
+            }
+            .logo {
+                height: 70px;
+            }
+            .card-body {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <img src="logo.png" alt="شعار جامعة دمنهور" class="logo">
+        <h1 class="card-title">استعلام عن المصاريف الدراسية</h1>
+        <p class="card-subtitle">جامعة دمنهور - العام الأكاديمي 2026/2025</p>
+    </div>
+    <div class="card-body">
+        <div class="form-group">
+            <label for="campus">اختر المجمع</label>
+            <select id="campus" required>
+                <option value="" disabled selected>اختر المجمع من القائمة</option>
+                <option value="scientific">المجمع العلمي</option>
+                <option value="theoretical">المجمع النظري</option>
+            </select>
+        </div>
+        <div class="coming-soon" id="comingSoonMessage">
+            ⚠️ خدمة المجمع العلمي ستتوفر قريبًا. نعتذر للإزعاج.
+        </div>
+        <button onclick="goToNextStep()">متابعة</button>
+    </div>
+</div>
+
+<script>
+    const campusSelect = document.getElementById('campus');
+    const comingSoonDiv = document.getElementById('comingSoonMessage');
+
+    campusSelect.addEventListener('change', function() {
+        if (this.value === 'scientific') {
+            comingSoonDiv.style.display = 'block';
+        } else {
+            comingSoonDiv.style.display = 'none';
+        }
+    });
+
+    function goToNextStep() {
+        const campus = campusSelect.value;
+        if (!campus) {
+            alert('⚠️ يرجى اختيار المجمع أولاً');
+            return;
+        }
+
+        if (campus === 'scientific') {
+            alert('سيتوفر قريبًا! نعمل على إضافة خدمات المجمع العلمي.');
+            return;
+        }
+
+        // انتقل لصفحة اختيار الكلية
+        window.location.href = 'colleges.html';
+    }
+</script>
+
+</body>
+</html>
